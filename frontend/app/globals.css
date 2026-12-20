@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+/* =====================================================================================
+   THEME - change the colours here to restyle the whole website.
+   Palette from the purple reference chart: Very Dark Purple (ink), Purple 4 / Purple 3 /
+   Amethyst (brand), Little Princess / Very Light Purple (soft backgrounds), Mulberry
+   (accent), Raspberry (errors).
+   ===================================================================================== */
+@theme {
+  --color-ink: #2f1832;
+  --color-muted: #6b5778;
+  --color-page: #faf7fc;
+  --color-line: #e9ddf1;
+  --color-brand-50: #f8f3fc;
+  --color-brand-100: #f0e6f8;
+  --color-brand-200: #e2cdf2;
+  --color-brand-300: #d0adea;
+  --color-brand-400: #b27fdb;
+  --color-brand-500: #9966cc;
+  --color-brand-600: #7d26cd;
+  --color-brand-700: #67209f;
+  --color-brand-800: #551a8b;
+  --color-brand-900: #3b1260;
+  --color-mulberry: #c54b8c;
+  --color-raspberry: #872657;
+  --color-success: #2f7d57;
+  --color-warning: #a8610a;
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --shadow-card: 0 1px 2px rgb(85 26 139 / 0.06), 0 12px 28px -14px rgb(85 26 139 / 0.22);
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible { outline: 3px solid var(--color-brand-500); outline-offset: 2px; }
+
+/* the hero gradient and the soft glow used on dark purple panels */
+.hero-bg {
+  background:
+    radial-gradient(60% 80% at 85% 10%, rgb(224 176 255 / 0.35), transparent 60%),
+    radial-gradient(50% 60% at 0% 100%, rgb(125 38 205 / 0.55), transparent 60%),
+    linear-gradient(135deg, #2f1832 0%, #3b1260 45%, #551a8b 100%);
+}
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; } }
